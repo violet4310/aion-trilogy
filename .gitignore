@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+projects/**/dist/
+projects/**/qa/
+projects/**/temp/
+*.log
+*.wav
+*.mp4
+*.m4a

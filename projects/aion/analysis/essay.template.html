@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08131e">
+<title>消失的风铃城 · 星衍 AION</title>
+<style>
+:root{color-scheme:dark;--ink:#e7f0f2;--muted:#9bb0bd;--cyan:#6ce2dc;--amber:#ffbd69;--line:#253b4b;--black:#08131e;--mono:"SFMono-Regular","Menlo","Consolas",monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse 62% 710px at 72% 140px,#10304488,transparent),var(--black);color:var(--ink);font:16px/1.85 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit;accent-color:var(--amber)}button,select{cursor:pointer;border:0;background:none}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}button{padding:0}button:hover,nav a:hover,footer a:hover{color:var(--ink)}.wrap{width:min(1070px,89vw);margin:auto}.a{color:var(--cyan)}.b{color:var(--amber)}.num,output,.kpis b,td,th:not(:first-child){font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:400}
+header,header>div,nav,.row,.legend,.pick,.caption,footer,.eyebrow,.tabs{display:flex;align-items:center}.row,.caption,header,footer{justify-content:space-between;gap:15px}header{height:74px;border-bottom:1px solid var(--line);position:relative;z-index:2}header>div{gap:13px}header strong{font:600 17px var(--mono);letter-spacing:.17em}header .title{font:500 18px var(--serif);letter-spacing:.2em}header .divide{width:1px;height:15px;background:var(--line)}nav{color:var(--muted);font-size:13px;gap:30px;letter-spacing:.08em}
+.hero{position:relative;display:grid;grid-template-columns:1.13fr 1fr;align-items:center;min-height:455px;padding:35px 0 28px}.hero-text{z-index:1}.hero figure{margin:0;text-align:center;position:relative}.hero figure svg{display:block;width:100%;overflow:visible}.hero figcaption{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:-1px}.eyebrow,.kicker{gap:11px;letter-spacing:.15em;font-size:12px;font-weight:500;color:var(--amber)}.eyebrow span+span{border-left:1px solid #8b6f4c;padding-left:13px}.eyebrow{font:12px var(--mono);letter-spacing:.12em}.hero h1,h2,h3,.serif{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance}.hero h1{font-size:clamp(49px,5.6vw,81px);line-height:1.18;letter-spacing:.06em;margin:23px 0 28px}.hero .dek{font-size:19px;line-height:1.85;max-width:27em;color:#c5d5de;margin:0}.hero .dek b{white-space:nowrap;font:500 1.18em var(--mono)}.hero .lede{margin:22px 0 0;font-size:15px;color:var(--muted);max-width:31em}
+section{padding:58px 0 68px;border-top:1px solid var(--line)}section h2{font-size:clamp(29px,3.1vw,41px);line-height:1.4;letter-spacing:.035em;margin:9px 0 19px}h3{font-size:24px;line-height:1.5;letter-spacing:.025em}p{margin:13px 0;color:#c4d2db;max-width:47em}.sub,.small,.caption{font-size:13px;color:var(--muted);line-height:1.75}.kicker{display:flex;gap:13px;align-items:center}.kicker .num{font-size:13px}.kicker:after{content:"";width:46px;height:1px;background:#785f40}.lead{font-size:17px}.heading{align-items:flex-end;flex-wrap:wrap;margin-bottom:27px}.heading h2{margin-bottom:0}.tabs{gap:5px;font-size:13px;white-space:nowrap;color:var(--muted);background:#122330;padding:4px;border-radius:6px}.tabs button{border-radius:4px;padding:4px 13px;min-height:32px}.tabs button[aria-pressed=true]{background:#284458;color:#fff}
+.chart{display:block;width:100%;overflow:visible;touch-action:pan-y;user-select:none;cursor:crosshair}.chart text{font:12px var(--mono);fill:var(--muted);pointer-events:none}.chart .zh{font:13px "PingFang SC","Microsoft YaHei",sans-serif}.chart .hot{fill:var(--amber)}.chart .cold{fill:var(--cyan)}.chart .selected{fill:var(--ink)}.chart .guide{stroke:var(--line);stroke-width:1}.chart .zero{stroke:#7e95a4;stroke-width:1}.chart .dash{stroke:#8499a9;stroke-dasharray:3 5;stroke-width:1}.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0 16px;border-block:1px solid var(--line);margin:22px 0}.kpis div{padding-left:22px;border-left:1px solid var(--line)}.kpis div:first-child{padding-left:0;border:0}.kpis span{font-size:13px;color:var(--muted)}.kpis b{display:block;font-size:clamp(22px,2.5vw,34px);line-height:1.5;margin-top:3px;letter-spacing:-.04em}.dot:before{content:"";display:inline-block;width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-right:8px}.dot.amber:before{background:var(--amber)}
+.rail{display:flex;gap:16px;align-items:center;margin:5px 0 18px}.rail output{font-size:20px;display:flex;align-items:center;gap:8px;min-width:85px}.rail button{font-size:20px;color:var(--muted);width:34px;min-height:34px;border:1px solid var(--line);border-radius:50%;flex-shrink:0}.rail button:hover{background:var(--line);color:white}.rail input{margin:0;flex:1;min-width:20px;height:28px;cursor:ew-resize}.scene{background:#0f2331;padding:17px 20px;min-height:65px;border-left:2px solid var(--amber);margin-bottom:20px}.scene p{margin:0;font-size:15px;max-width:none}.pick{gap:8px;flex-wrap:wrap}.pick button{color:var(--muted);font:13px var(--mono);padding:5px 11px;border:1px solid #294153;border-radius:4px}.pick button[aria-pressed=true],.pick button:hover{color:var(--amber);border-color:#b99260}
+.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:start;margin-top:31px}.grid p{font-size:15px}.grid h3{margin-top:3px}.grid section{padding:0;border:0}.story{padding:18px 0}.story strong{font-weight:500;color:var(--amber)}.figure{background:linear-gradient(135deg,#102534,#0d1f2d);padding:25px 28px;border-radius:6px}.legend{font-size:12px;gap:16px;color:var(--muted);flex-wrap:wrap}.caption{margin-top:11px;flex-wrap:wrap}.rule{padding:22px 0 0;border-top:1px solid var(--line);margin-top:31px}.table-box{margin-top:32px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{font-weight:400;text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}th:first-child,td:first-child{text-align:left;font-family:inherit;padding-left:0}thead{background:#0e202d}thead th:first-child{padding-left:12px}tbody tr:last-child{background:#142735}tbody tr:last-child th{padding-left:12px;color:var(--ink)}td:last-child,th:last-child{padding-right:14px}
+.switches{display:grid;gap:8px;margin:19px 0 16px}.switches button{display:flex;align-items:center;gap:13px;text-align:left;padding:9px 12px;background:#102433;border:1px solid transparent;border-radius:6px}.switches button[aria-pressed=true]{background:#182d36;border-color:#45606a}.switches button i{position:relative;width:34px;height:18px;background:#445361;border-radius:30px;flex-shrink:0}.switches button i:after{position:absolute;left:4px;top:4px;content:"";background:#c3d1d9;border-radius:50%;width:10px;height:10px}.switches button[aria-pressed=true] i{background:var(--amber)}.switches button[aria-pressed=true] i:after{background:#392611;left:20px}.switches b{font-size:15px;font-weight:500}.switches small{font-size:12px;color:var(--muted);display:block}.experiment{grid-template-columns:.77fr 1.23fr;gap:38px;align-items:center}.experiment .row{align-items:center}.number{font:36px var(--mono);letter-spacing:-.05em}.outcome{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:34px 0 10px}.cards article{padding:21px 0 0;border-top:1px solid var(--line);min-width:0}.cards p{font-size:15px}.cards .num{white-space:nowrap}#coverage tbody tr:last-child{background:transparent}#coverage tbody tr:last-child th{padding-left:0;color:var(--muted)}.cards h3{margin-bottom:15px}.cards .caption{margin-top:5px}.readout{padding:13px 14px;background:#102433;border-radius:5px;min-height:92px;font-size:14px;margin:12px 0}.readout span{color:var(--muted)}.readout .num{color:var(--ink)}.readout .num.a{color:var(--cyan)}.readout .num.b{color:var(--amber)}select{font-size:13px;background:#122330;border:1px solid #375266;border-radius:4px;padding:7px 8px;max-width:48%}.cards input{width:100%;min-width:0}details{border-block:1px solid var(--line);margin-top:25px;padding:17px 0}summary{cursor:pointer;color:#dbe8ee;font-size:15px}details p{font-size:14px;color:var(--muted)}.close{padding:36px 0 8px;font:clamp(21px,2.1vw,28px)/1.7 var(--serif);color:var(--ink)}footer{padding:25px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;flex-wrap:wrap}footer button{color:var(--cyan)}footer span{word-spacing:8px}
+@media(max-width:860px){.wrap{width:90vw}.grid,.cards{gap:24px}.hero{min-height:360px}.hero .dek{font-size:16px}.hero .lede{font-size:14px}.grid{grid-template-columns:1fr 1.1fr}.figure{padding:18px}.kpis div{padding-left:12px}.kpis span{font-size:12px}section{padding:42px 0}nav{gap:14px}}
+@media(max-width:700px){.wrap{width:89vw}header{height:60px}nav{font-size:12px}nav a:nth-child(2),nav a:nth-child(3){display:none}header>div{gap:9px}.hero,.grid,.cards{display:block}.hero{text-align:left;padding:46px 0 22px}.hero h1{font-size:clamp(38px,11vw,63px);margin:17px 0 20px}.hero figure{width:min(96%,390px);margin:0 auto}.hero figcaption{font-size:10px;margin-top:-6px}.hero .lede{margin-top:13px}.eyebrow{font-size:11px}.kpis{grid-template-columns:1fr 1fr;row-gap:14px;padding:14px 0;margin:15px 0 19px}.kpis div:nth-child(3){padding-left:0;border:0}.kpis b{font-size:24px}.kpis span{font-size:12px}.heading{margin-bottom:17px}section h2{font-size:27px}.tabs{gap:2px;font-size:12px}.tabs button{padding:3px 10px}.rail{gap:9px}.rail button{width:30px;min-height:30px}.rail output{font-size:17px;min-width:70px}.pick button{font-size:12px;padding:5px 6px}.scene{padding:14px}.scene p,.lead,.grid p{font-size:15px}.grid{margin-top:20px}.story{padding:2px 0 13px}h3{font-size:22px}.figure{padding:17px 14px}.legend{gap:9px}.chart text{font-size:10px}.chart .zh{font-size:12px}td,th{padding:10px 5px}td:last-child,th:last-child{padding-right:6px}table{font-size:12px}.table-box{margin-top:20px}.switches{margin-top:13px}.outcome{margin:5px 0 14px}.cards article+article{margin-top:30px}.experiment div+.figure{margin-top:22px}.number{font-size:30px}.grid .caption{gap:7px}.cards .caption{gap:5px}.grid .row{gap:7px}.cards{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<div><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="12" fill="none" stroke="#78d9d8"/><ellipse cx="18" cy="18" rx="18" ry="5.6" transform="rotate(-33 18 18)" fill="none" stroke="#e7f0f2"/><circle cx="29.5" cy="7" r="2.8" fill="#ffbd69"/></svg><strong>AION</strong><span class="divide"></span><span class="title">星衍</span></div>
+<nav><a href="#time">时间线</a><a href="#city">城与人</a><a href="#paths">机制实验</a><a href="#trials">跨世界检验</a></nav>
+</header>
+<main>
+<div class="hero">
+<div class="hero-text"><div class="eyebrow"><span>CASE 01</span><span>SEED 6312</span><span>Y 080–180</span></div>
+<h1>消失的风铃城</h1>
+<p class="dek">一颗彗星带走了 <b class="b">10,221</b> 人。<br>六十年后，遭撞击的世界却多了 <b class="b">5,110</b> 人。</p>
+<p class="lede">如果把人口普查提前十年，或是推迟二十年，结论就会反过来。我们把这颗虚构星球的两段历史并排放了一个世纪。</p>
+</div>
+<figure><svg id="globe" viewBox="-237 -208 474 421" role="img" aria-label="第80年撞击前的正射投影。风铃位于画面中心，周围是实际模拟的海岸线、等高线与商路。"></svg><figcaption>撞击前的风铃上空　·　正射投影　/　格点 2187</figcaption></figure>
+</div>
+
+<section id="time">
+<div class="kicker"><span class="num">01</span> 一百年的两条轨迹</div>
+<div class="row heading"><h2>选哪一年，答案就跟着变</h2>
+<div class="tabs" id="views" role="group" aria-label="图表指标"><button data-mode="d" aria-pressed="true">人口差</button><button data-mode="p" aria-pressed="false">总人口</button><button data-mode="c" aria-pressed="false">累计差</button></div></div>
+<p>第 80 年，我们复制整颗星球。<span class="a">A 保持原样</span>，<span class="b">B 受到撞击</span>。此后两边再无干预，风暴按同一日程来袭。每年用 B 减 A，正值表示撞击那边人口更多。</p>
+<div class="kpis">
+<div><span class="dot">A　未撞击</span><b id="aval" class="a"></b></div><div><span class="dot amber">B　受撞击</span><b id="bval" class="b"></b></div><div><span>当年差　/　人</span><b id="gap"></b></div><div><span>累计差　/　人年</span><b id="total"></b></div>
+</div>
+<svg id="history" class="chart" role="img" aria-label="第 80 至 180 年人口比较，下方滑块可选择观察年份。"></svg>
+<div class="rail"><output class="b" id="year" for="yearInput"></output><button id="prev" aria-label="上一年">−</button><input type="range" min="80" max="180" value="140" id="yearInput" aria-label="观察年份"><button id="next" aria-label="下一年">+</button></div>
+<div class="scene"><p id="event" aria-live="polite"></p></div>
+<div class="row caption"><div class="pick" id="years" role="group" aria-label="关键年份"></div><span>拖动滑块或在图中选年</span></div>
+<div class="rule">
+<p class="lead">在这 100 次年末普查里，B 只在第 132 至 157 年领先。第 140 年的快照留下了那 <span class="b num">+5,110</span> 人，却看不见此前 51 年的缺口。</p>
+<p class="small">从第 81 年起逐年累加人口差，到第 140 年为 <span class="num">−391,951</span> 人年。这个数衡量同一窗口内的人口规模差，不能换算成死亡人数或寿命损失。</p>
+</div>
+</section>
+
+<section id="city">
+<div class="kicker"><span class="num">02</span> 人口账本</div>
+<h2>真正的转折，发生在没有撞击的那一边</h2>
+<p class="lead">第 132 年，两个世界的人口都在减少。A 少了 5,573 人，B 少了 2,395 人。B 就这样第一次反超，仅领先 523 人。</p>
+<div class="grid">
+<div class="story">
+<h3>同名的城，走了不同的路</h3>
+<p>早在第 81 年，两边都出现了一座叫“晨钟”的聚落，都有 1,640 人。A 的居民来自风铃，住在格点 1940。B 的居民来自海榆，住在格点 1142。城名按建城次序分配，不能拿名字配对。</p>
+<p>四十多年后，A 的风铃城迎来大旱。第 130 年存粮耗尽。到第 137 年，城里从高峰时的 <strong class="num">11,007</strong> 人减到 <strong class="num">2,086</strong> 人。在这段时间里，风铃的商路也没能补上粮食缺口。</p>
+</div>
+<div class="figure">
+<div class="row"><strong>风铃城　<span class="a num">A</span></strong><span class="sub">第 125–140 年</span></div>
+<div class="legend" style="margin-top:10px"><span class="dot">城内人口</span><span class="dot amber">估计供养人数</span></div>
+<svg id="townPlot" class="chart" role="img" aria-label="风铃城人口与供养能力在第 125 年至第 140 年间的变化。" style="cursor:default"></svg>
+<div class="sub">供养人数由当地水分、森林、地形、气温和灌溉水平估算。粮仓和外来援助可以暂时填补缺口。</div>
+</div>
+</div>
+<details><summary>风铃有三条商路，为什么第 132 年没有外援？</summary><p>当年风铃有 8,183 人，收成只够约 3,519 人吃一年。按模拟规则，城镇只能把当年的余粮外运，旧粮留给本地居民。风铃的三个贸易伙伴也都歉收，没有余粮可运。</p><div class="table-box"><table id="coverage" aria-label="风铃和各贸易伙伴的当年收成"></table></div><p>第 132 年没有风暴。这里用第 131 年末人口衡量需要养活的人数，用第 132 年产量除以这个人数，未计入旧粮。收成与比例均四舍五入。</p></details><div class="table-box"><table id="accounts" aria-label="按聚落成立时间核算的人口差"></table></div>
+<p>第 140 年，A 的风铃城还有 2,474 人。B 在其他老城和新城分别多出 3,849 人与 3,735 人，两项相加后扣掉风铃的缺口，恰好剩下 5,110 人。</p>
+<p class="small">按居住地分组，每组都计算 B 减 A。老城指撞击前已经存在的其他 20 座聚落。新城包括第 80 年后建立的所有聚落。迁居会改变分组，这张表无法追踪个人去向。</p>
+</section>
+
+<section id="paths">
+<div class="kicker"><span class="num">03</span> 八组拆分实验</div>
+<div class="row heading"><h2>如果只留下尘埃，会怎样？</h2>
+<div class="tabs" id="endpoints" role="group" aria-label="机制实验的观察年份"><button data-y="119">119 年</button><button data-y="140" aria-pressed="true">140 年</button><button data-y="180">180 年</button></div></div>
+<p>我们把撞击后的变化拆成三组，分别放回第 80 年的快照，再让星球自行演化。试着开关它们，看看每一种组合怎样改变同一年的结果。</p>
+<div class="grid experiment">
+<div><div class="switches" id="switches">
+<button data-bit="1" aria-pressed="true"><i></i><span><b>风铃城</b><small>移除该城，保留中心格的撞击痕迹</small></span></button>
+<button data-bit="2" aria-pressed="true"><i></i><span><b>尘埃</b><small>初始降温 5.5°C，尘埃量逐年乘以 0.84</small></span></button>
+<button data-bit="4" aria-pressed="true"><i></i><span><b>周边</b><small>改变中心以外的地貌、森林和水分</small></span></button>
+</div>
+<div class="sub" id="expLabel"></div><div class="outcome" aria-live="polite"><b id="out" class="number"></b><span class="sub">人</span></div></div>
+<div class="figure"><div class="row"><strong>相对未撞击世界的人口差</strong><span class="sub">单位　人</span></div><svg id="factorPlot" class="chart" role="img" aria-label="八种组合相对于无撞击世界的人口差，左侧开关可选择组合。"></svg><div class="sub">每一行都是一次完整推演。点选条形可切换对应组合。</div></div>
+</div>
+<p id="expCopy"></p>
+<p>在这个模型里，气温高于 15°C 会加重干旱，低于 12.7°C 又会抑制作物。尘埃引起的降温可能先压低收成，随后缓解干旱。即使尘埃散去，定居地点与贸易网络的差异也能延续。</p>
+<details>
+<summary>三项作用能直接相加吗？查看六种顺序的平均贡献</summary>
+<p id="shap"></p>
+<p>单独打开各项的结果存在交互。我们遍历三个开关所有六种开启顺序，分别记录每次新增的差值，再按开关取平均。这是 Shapley 分摊。它会把交互作用分给各项，大小取决于我们如何划分开关。</p>
+<p>城和中心格必须同时切换，否则会把未受损的城市放到海底。开关只改初始快照，不固定往后的气温、迁徙或商路。因此这些数包含后续反馈，不能单独解读为人员损失的净影响。</p>
+</details>
+</section>
+
+<section id="trials">
+<div class="kicker"><span class="num">04</span> 重复检验</div>
+<h2>换个年份，再换 256 颗星球</h2>
+<p class="lead">风铃的故事因为结果出人意料而被选中。要判断它有多特别，先锁定规则。以下每次都让一对世界从同一快照出发，观察整整 60 年。</p>
+<div class="cards">
+<article><h3>同一地点，换撞击年份</h3>
+<p>将撞击安排在第 60 至 100 年，逐年各试一次。<span class="b num">27 / 41</span> 次出现期末正差，但把 60 次普查相加，<span class="a">每一次累计差都为负</span>。</p>
+<div class="caption"><span>60 年后人口差　/　人</span><span>横轴为撞击年</span></div>
+<svg id="datePlot" class="chart" role="img" aria-label="不同撞击年份在 60 年后的人口差。第 74 年起终值变为正。"></svg>
+<div class="caption"><label for="dateInput">选择撞击年份</label><span class="b num" id="dateValue"></span></div>
+<input id="dateInput" type="range" min="60" max="100" value="80">
+<div id="dateResult" class="readout" aria-live="polite"></div>
+<p class="small">改变撞击年份也会改变撞击前的城市规模和之后经历的旱季。这 41 组共享大量历史，彼此相关。</p>
+</article>
+<article><h3>同一种规则，换星球</h3>
+<p>另取种子 1 至 256。第 80 年都撞向各自第一座城的原址。<span class="b num">42 / 256</span> 次出现期末正差，只有 <span class="b num">6</span> 次达到或超过风铃案例的 5,110 人。</p>
+<div class="caption"><span>60 年后人口差　/　人</span><span>横轴为撞击当年人口损失</span></div>
+<svg id="seedPlot" class="chart" role="img" aria-label="256 组对照与风铃案例的初始损失和 60 年后人口差散点图。"></svg>
+<div class="row"><label class="small" for="seedChoice">点选散点或切换种子</label><select id="seedChoice"></select></div>
+<div id="seedResult" class="readout" aria-live="polite"></div>
+<p class="small">仅 5 组的累计差为正。种子 197 的首城在撞击前就消失了，我们仍计入这组，避免只统计存活的城市。图中菱形为风铃，未计入这 256 组。</p>
+</article>
+</div>
+<div class="close">第 140 年，B 的确多了 5,110 人。<br>可在那六十年里，B 从未补回此前累计的人口缺口。</div>
+<p>一张快照能告诉我们那天有多少人。要讲清一座城的消失意味着什么，还得把它前后的年份一起留下。</p>
+<details><summary>数据来源、模型边界与复现方法</summary>
+<p>数据来自《星衍 AION》随附的虚构生态与城市模拟器。地表有 2,562 个格点。每年模型更新土壤水分、树木、食物、贸易、迁移、出生和死亡。两条历史共享种子与外部天气驱动，但人口和植被会反馈到气温和水分。固有的建城上限、人口阈值和选址规则都会影响结果。</p>
+<p>第 80 年的 A 取撞击前快照，B 取撞击后同年快照。此后每过一年各清点一次。累计差采用每个年末的人口差之和。撞击当年的瞬时变化不另加一年。温度和人口的数值只描述本模型。连续编号的种子是可复查的样本，观察比例不能当作真实灾害的概率或政策依据。</p>
+<p>使用源文件包，在项目根目录以 Node 20 或更新版本运行 <code>node analysis/reproduce.mjs</code>。脚本调用 <code>src/grid.js</code> 和 <code>src/sim.js</code>，重算所有对照并生成本页。图形和表格数据都内嵌在页面中，离线即可查看。</p></details>
+</section>
+</main>
+<footer><span class="num">AION / 6312</span><button id="csv">导出对照数据 CSV ↓</button><a href="#top">返回开头 ↑</a></footer>
+</div>
+<script>
+const DATA=/*RUN_DATA*/
+</script>
+<script id="charts">
+const $=id=>document.getElementById(id)
+const {series,dates,seeds}=DATA, lineA='#6ce2dc',lineB='#ffbd69'
+const nf=new Intl.NumberFormat('en-US'),num=n=>nf.format(n)
+const sign=n=>n<0?'−'+num(-n):n>0?'+'+num(n):'0'
+const color=n=>n<0?lineA:n>0?lineB:'#cee0e8'
+const row=y=>series[y-80]
+const put=(id,v)=>{$(id).textContent=v}
+const mark=(id,n)=>{put(id,sign(n));$(id).style.color=color(n)}
+const clamp=(n,l,h)=>Math.max(l,Math.min(n,h))
+const label=(x,y,s,anchor='middle',cls='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${s}</text>`
+const line=(x,y,u,v,cls='guide')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" class="${cls}"/>`
+const dot=(x,y,r,c,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${extra}/>`
+const path=(d,c,w=2)=>`<path d="${d}" stroke="${c}" fill="none" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
+function locator(){
+  const {land,levels,centers,links}=DATA.globe
+  let svg=`<defs>
+  <radialGradient id="ocean" cx="56%" cy="39%" r="65%"><stop offset="0%" stop-color="#19475b"/><stop offset="78%" stop-color="#0c273a"/><stop offset="97%" stop-color="#0f4053"/><stop offset="100%" stop-color="#217085"/></radialGradient>
+  <radialGradient id="flash"><stop stop-color="#fff1c8"/><stop offset=".13" stop-color="#ffc777" stop-opacity=".85"/><stop offset=".4" stop-color="#ec9c3e" stop-opacity=".38"/><stop offset="1" stop-color="#f18631" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tail" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fff7dc"/><stop offset=".18" stop-color="#ffd689"/><stop offset="1" stop-color="#ffae58" stop-opacity="0"/></linearGradient>
+  <clipPath id="surface"><circle r="178"/></clipPath>
+  <filter id="haze" x="-85%" y="-85%" width="270%" height="270%"><feGaussianBlur stdDeviation="7"/></filter></defs>`
+  for(let i=0;i<140;i++){
+    const x=215*Math.sin(i*891.47),y=210*Math.cos(i*7.14)
+    if(Math.hypot(x,y)>184)svg+=dot(x,y,i%8===0?.95:.48,'#a7d7e7','opacity=".54"')
+  }
+  svg+=dot(0,0,177,'#0e3546','filter="url(#haze)"')+dot(0,0,178,'url(#ocean)','stroke="#73d9db" stroke-width=".9"')+dot(0,0,188,'none','stroke="#598394" stroke-width=".5" stroke-dasharray="1 4"')
+  for(let i=0;i<72;i++){
+    const x=Math.sin(i*Math.PI/36),y=Math.cos(i*Math.PI/36),l=i%6===0?198:192
+    svg+=`<path d="M${189*x} ${189*y} L${l*x} ${l*y}" stroke="#5d8594" stroke-width=".7"/>`
+  }
+  svg+='<g clip-path="url(#surface)">'
+  for(let i=-4;i<=4;i++){
+    const a=i*Math.PI/10,y=178*Math.sin(a)
+    svg+=`<ellipse rx="${Math.max(.5,Math.abs(y))}" ry="178" fill="none" stroke="#8cced9" stroke-opacity=".11" stroke-width=".55"/><path d="M-180,${y}H180" stroke="#8cced9" stroke-opacity=".14" stroke-width=".55"/>`
+  }
+  for(const [x,y,z] of land)svg+=dot(x,y,.75+1.05*z,'#91eaeb',`opacity="${.17+.28*z}"`)
+  for(let i=2;i>=0;i--)svg+=`<path d="${levels[i]}" stroke="${['#7ed9ca','#61c7c4','#5e9fa7'][i]}" stroke-width="${i===0?1.1:.7}" fill="none" stroke-opacity="${i===0?.8:.54}"/>`
+  for(const [a,b] of links){
+    const u=centers.find(t=>t[4]===a),v=centers.find(t=>t[4]===b)
+    if(u&&v)svg+=`<path d="M${u[0]} ${u[1]}Q${.55*(u[0]+v[0])},${(u[1]+v[1])*.5-15} ${v[0]},${v[1]}" fill="none" stroke="#e3f6f6" stroke-width="1" stroke-dasharray="3 4" opacity=".52"/>`
+  }
+  for(const [x,y,name,pop,id] of centers)if(id!==1){
+    svg+=dot(x,y,6+pop/4500,'none','stroke="#98e5dc" opacity=".7" stroke-width=".8"')+dot(x,y,2.5+pop/6800,'#edfdf9')
+    if([2,4,12,13,19].includes(id))svg+=`<text x="${x}" y="${y+(y<0&&id!==2?-14:25)}" fill="#d7edeb" font-size="12.5" text-anchor="middle" stroke="#0e2636" stroke-width="3.5" paint-order="stroke">${name}</text>`
+  }
+  svg+='</g>'
+  svg+=dot(0,0,44,'url(#flash)')+dot(0,0,28,'none','stroke="#ffca83" stroke-width=".7"')+dot(0,0,45,'none','stroke="#ffca83" stroke-width=".65" opacity=".52"')
+  svg+=`<path d="M0,0 L204,-176 L232,-157 Z" fill="url(#tail)" opacity=".82" filter="url(#haze)"/>
+  <path d="M0,0 L220,-171 L226,-168 Z" fill="url(#tail)"/>
+  <path d="M-4,0 L202,-160 M4,1 L225,-164" stroke="url(#tail)" stroke-width=".7"/>
+  <path d="M7,7 L34,26 L81,26" fill="none" stroke="#ffd592" stroke-width="1"/>
+  <text x="40" y="21" fill="#ffe1b2" stroke="#102433" stroke-width="4" paint-order="stroke" font-size="17" font-weight="600">风铃</text>`
+  svg+=dot(0,0,5.5,'#fff6d7')
+  $('globe').innerHTML=svg
+}
+function initPlot(id,H){
+  const el=$(id),W=Math.max(220,Math.round(el.getBoundingClientRect().width))
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`)
+  el.style.height=H+'px'
+  return {el,W,H}
+}
+const fmtTick=v=>v===0?'0':(v<0?'−':'')+(Math.abs(v)>=10000?(Math.abs(v)/10000)+'万':num(Math.abs(v)))
+function axes(id,H,minX,maxX,ticks,xticks,left=53,pad=18){
+  const {el,W}=initPlot(id,H),top=20,bottom=H-27,right=W-pad
+  const X=x=>left+(right-left)*(x-minX)/(maxX-minX)
+  const Y=y=>bottom-(bottom-top)*(y-ticks[0])/(ticks.at(-1)-ticks[0])
+  let svg=''
+  for(const t of ticks)svg+=line(left,Y(t),right,Y(t),t===0?'zero':'guide')+label(left-9,Y(t)+4,fmtTick(t),'end')
+  for(const t of xticks)svg+=label(X(t),bottom+21,t)
+  const hit=e=>{const box=el.getBoundingClientRect();return [e.clientX-box.left,e.clientY-box.top]}
+  const coordinate=e=>Math.round(clamp((hit(e)[0]-left)/(right-left),0,1)*(maxX-minX)+minX)
+  const trace=(data,key)=>data.map((o,i)=>(i?'L':'M')+X(o.y).toFixed(2)+','+Y(o[key]).toFixed(2)).join('')
+  return {el,W,H,X,Y,left,right,top,bottom,svg,coordinate,hit,trace}
+}
+function drag(el,fn){
+  el.onpointerdown=e=>{if(e.button===0){el.setPointerCapture(e.pointerId);fn(e)}}
+  el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))fn(e)}
+}
+function pressed(parent,key,value) {
+  $(parent).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===String(value)))
+}
+let mode='d',year=140
+const stories={
+80:'撞击发生。风铃城的 10,221 名居民全部消失。两边立即相差 3 条商路。',
+81:'两边都建立了晨钟。A 的开拓者来自风铃，B 的开拓者则来自海榆。',
+90:'B 的气温比 A 低约 1.23°C，陆地平均水分高出约 3.17 个百分点。人口差仍是负值。',
+119:'B 与 A 的人口差跌到这一百年间的最低点。此时 B 的新城里也少了 3,848 人。',
+125:'在没有撞击的 A，风铃城达到 11,007 人。粮仓此时还有约 71% 的储备。',
+130:'A 的风铃城已经耗尽存粮。两个世界的人口都在减少。',
+132:'B 首次反超。两边都在收缩，但 A 比 B 多减少了 3,178 人。',
+137:'B 的领先幅度达到峰值。此时 A 的风铃只剩 2,086 人，随后开始恢复。',
+140:'从撞击算起正好 60 年。B 的人口更多，但到这一年累计仍少了 391,951 人年。',
+157:'只差 9 人。这是本次观察中 B 领先的最后一年。',
+158:'A 重回前面。风铃城的居民已回升到 5,187 人。',
+180:'撞击整整一百年后，B 比 A 少 7,345 人。累计差始终没能回到零。'
+}
+function historyPlot(){
+  const tiny=$('history').clientWidth<600
+  const ticks=mode==='p'?[100000,140000,180000,220000,260000]:mode==='d'?[-15000,-10000,-5000,0,5000,10000]:[-500000,-400000,-300000,-200000,-100000,0]
+  const p=axes('history',tiny?237:292,80,180,ticks,Array.from({length:tiny?6:11},(_,i)=>80+i*(tiny?20:10)),tiny?49:65,18)
+  const {el,X,Y,trace,top,bottom,left,right}=p
+  let svg=`<rect x="${X(131.5)}" y="${top}" width="${X(157.5)-X(131.5)}" height="${bottom-top}" fill="#efb863" opacity=".047"/>`+p.svg
+  if(mode==='p'){
+    svg+=path(trace(series,'a'),lineA,2.4)+path(trace(series,'b'),lineB,2.4)
+  }else{
+    const d=trace(series,mode)
+    svg+=`<defs><clipPath id="above"><rect width="${right+5}" y="0" height="${Y(0)}"/></clipPath><clipPath id="below"><rect width="${right+5}" y="${Y(0)}" height="${bottom}"/></clipPath></defs>`
+    for(const [id,c] of [['above',lineB],['below',lineA]])svg+=`<g clip-path="url(#${id})"><path d="${d}L${right},${Y(0)}L${left},${Y(0)}Z" fill="${c}" opacity=".14"/>${path(d,c,2.4)}</g>`
+  }
+  for(const k of [132,158])svg+=line(X(k-.5),top,X(k-.5),bottom,'dash')
+  if(mode==='d'&&!tiny)svg+=label(X(144.5),12,'B 领先 26 年','middle','zh hot')
+  const now=row(year),x=X(year)
+  svg+=`<path d="M${x} ${top}V${bottom}" stroke="#e1e7ec" stroke-opacity=".85" stroke-width="1"/>`
+  for(const key of mode==='p'?['a','b']:[mode]){
+    const c=key==='a'?lineA:key==='b'?lineB:color(now[key])
+    svg+=dot(x,Y(now[key]),9,c,'opacity=".25"')+dot(x,Y(now[key]),4.8,c,'stroke="#08131e" stroke-width="1.8"')
+  }
+  el.innerHTML=svg
+  drag(el,e=>setYear(p.coordinate(e)))
+}
+function setYear(y){
+  year=clamp(y,80,180)
+  const t=row(year),prev=row(year-1)
+  $('yearInput').value=year
+  put('year','Y '+year);put('aval',num(t.a));put('bval',num(t.b));mark('gap',t.d);mark('total',t.c)
+  pressed('years','y',year)
+  const detail=stories[year]||`A 比上一年${t.a>=prev.a?'增加':'减少'} ${num(Math.abs(t.a-prev.a))} 人，B ${t.b>=prev.b?'增加':'减少'} ${num(Math.abs(t.b-prev.b))} 人。A 的风铃城还住着 ${num(-t.groups[0])} 人。`
+  put('event',`第 ${year} 年　${detail}`)
+  historyPlot()
+}
+$('years').innerHTML=[80,81,119,132,140,158,180].map(y=>`<button data-y="${y}">${y}</button>`).join('')
+$('years').onclick=e=>{if(e.target.dataset.y)setYear(+e.target.dataset.y)}
+$('prev').onclick=()=>setYear(year-1)
+$('next').onclick=()=>setYear(year+1)
+$('yearInput').oninput=e=>setYear(+e.target.value)
+$('views').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;pressed('views','mode',mode);historyPlot()}}
+function townPlot(){
+  const {el,X,Y,trace,svg,bottom}=axes('townPlot',226,125,140,[0,3000,6000,9000,12000],[125,130,135,140],50,16)
+  const data=series.filter(t=>t.y>=125&&t.y<=140).map(t=>({...t,pop:-t.groups[0]}))
+  let draw=svg+line(X(130),34,X(130),bottom,'dash')
+  for(const [key,c] of [['pop',lineA],['capacity',lineB]])draw+=path(trace(data,key),c)+data.map(t=>dot(X(t.y),Y(t[key]),2.4,c)).join('')
+  el.innerHTML=draw+label(X(130)+6,24,'存粮耗尽','start','zh')
+}
+$('coverage').innerHTML='<thead><tr><th>城镇</th><th>年初人口</th><th>可养活人数</th><th>满足需求</th></tr></thead><tbody>'+DATA.coverage.map(t=>'<tr><th>'+t.name+'</th><td>'+num(t.population)+'</td><td>'+num(t.food)+'</td><td class="b">'+t.pct+'%</td></tr>').join('')+'</tbody>'
+const checkpoints=[119,132,140,158]
+$('accounts').innerHTML='<thead><tr><th>B − A　/　人</th>'+checkpoints.map(y=>`<th>${y} 年</th>`).join('')+'</tr></thead><tbody>'+['风铃','其他老城','新城','合计'].map((t,k)=>`<tr><th>${t}</th>`+checkpoints.map(y=>{
+ const u=row(y),v=k===3?u.d:u.groups[k]
+ return `<td style="color:${color(v)}">${sign(v)}</td>`
+}).join('')+'</tr>').join('')+'</tbody>'
+let mask=7,endpoint=140
+const names=['无撞击','风铃','尘埃','风铃＋尘埃','周边','风铃＋周边','尘埃＋周边','全部']
+const bitOrder=[0,1,2,4,3,5,6,7]
+function factors(){
+  const t=row(endpoint),v=t.values
+  pressed('endpoints','y',endpoint)
+  for(const b of $('switches').querySelectorAll('button'))b.setAttribute('aria-pressed',!!(mask&+b.dataset.bit))
+  put('expLabel',`第 ${endpoint} 年　/　${names[mask]}　/　人口差`)
+  mark('out',v[mask])
+  const explanation=endpoint===140?'只留尘埃，人口差是 +5,213。加上周边变化，差值增至 +9,805。再加入风铃城的消失，差值反而缩小到 +5,110。想解释这段领先，不能只看城市消失这件事。':endpoint===119?'第 119 年，只加尘埃会多出 3,435 人。只移除风铃及其中心格上的原有环境，却少了 16,187 人。三个开关全开，差值仍然低至 −12,345。':'第 180 年，周边变化单独带来 +2,184 人，单独加入尘埃却变成 −1,805。三项全部打开，人口差是 −7,345。观察时间足以改变一项作用的方向。'
+  put('expCopy',explanation)
+  put('shap',`第 ${endpoint} 年，按六种顺序平均，风铃城贡献 ${sign(+t.shap[0].toFixed(1))} 人，尘埃 ${sign(+t.shap[1].toFixed(1))} 人，周边 ${sign(+t.shap[2].toFixed(1))} 人。各项按一位小数显示，未经舍入的和恰好是 ${sign(t.d)} 人。`)
+  const {el,W}=initPlot('factorPlot',302),start=W<380?81:105,spacing=36
+  const lo=Math.min(...v,0),hi=Math.max(...v,0),compact=W<380
+  const reserve=compact?55:lo<0?62:8
+  const X=n=>start+(n-lo)/(hi-lo)*(W-start-reserve)
+  let svg=''
+  for(let j=0;j<8;j++){
+    const m=bitOrder[j],y=24+j*spacing,x=X(v[m]),zero=X(0)
+    if(mask===m)svg+=`<rect x="-5" y="${y-16}" width="${W+10}" height="32" rx="3" fill="#254154"/>`
+    svg+=label(0,y+4,names[m],'start','zh '+(m===mask?'selected':''))+line(zero,y-18,zero,y+18,'zero')
+    if(m===0)svg+=label(compact?W-2:Math.min(W-13,zero+6),y+4,'0',compact?'end':'start')
+    else{
+      const right=x-zero>0,long=!compact&&Math.abs(x-zero)>69
+      svg+=`<rect x="${Math.min(x,zero)}" y="${y-11}" width="${Math.max(1,Math.abs(x-zero))}" height="22" rx="1.5" fill="${color(v[m])}" opacity="${mask===m?.95:.67}"/>`
+      const offset=compact?-1:(right===long)?-5:5
+      svg+=`<text x="${compact?W-2:x+offset}" y="${y+4}" text-anchor="${offset>0?'start':'end'}" style="fill:${long?'#071523':'#f2faff'};font-weight:600">${sign(v[m])}</text>`
+    }
+  }
+  el.innerHTML=svg
+  el.onclick=e=>{mask=bitOrder[clamp(Math.round((e.clientY-el.getBoundingClientRect().top-24)/spacing),0,7)];factors()}
+}
+$('switches').onclick=e=>{const b=e.target.closest('button');if(b){mask^=+b.dataset.bit;factors()}}
+$('endpoints').onclick=e=>{const y=e.target.dataset.y;if(y){endpoint=+y;factors()}}
+function info(t,txt){
+  const stat=(n)=>`<span class="num ${n<0?'a':'b'}">${sign(n)}</span>`
+  return `${txt}　<span>撞击当年少了</span> ${num(t.lost)} 人<br><span>60 年后</span> ${stat(t.d)} 人　<span>累计</span> ${stat(t.c)} 人年`
+}
+let date=80,star=6312
+function trialDates(){
+  const p=axes('datePlot',244,59.5,100.5,[-16000,-10000,-5000,0,5000,8000],[60,70,80,90,100],52,16)
+  const {el,X,Y}=p
+  let draw=p.svg
+  const width=(X(61)-X(60))*.77
+  for(const t of dates){
+    const selected=t.y===date
+    draw+=`<rect x="${X(t.y)-width/2}" width="${width}" y="${Math.min(Y(t.d),Y(0))}" height="${Math.max(1,Math.abs(Y(t.d)-Y(0)))}" fill="${color(t.d)}" opacity="${selected?1:.64}" rx=".8"/>`
+    if(selected)draw+=dot(X(t.y),Y(t.d),4.4,color(t.d),'stroke="#fff" stroke-width="1.3"')
+  }
+  el.innerHTML=draw
+  drag(el,e=>{date=clamp(p.coordinate(e),60,100);trialDates()})
+  $('dateInput').value=date
+  put('dateValue',`${date} → ${date+60} 年`)
+  $('dateResult').innerHTML=info(dates[date-60],`第 ${date} 年`)
+}
+$('dateInput').oninput=e=>{date=+e.target.value;trialDates()}
+const worlds=[{seed:6312,...dates[20]},...seeds]
+$('seedChoice').innerHTML=worlds.map(t=>`<option value="${t.seed}">${t.seed===6312?'风铃 6312':'种子 '+t.seed}</option>`).join('')
+function trials(){
+  const p=axes('seedPlot',244,0,12000,[-20000,-15000,-10000,-5000,0,5000,10000,15000],[0,3000,6000,9000,12000],52,22)
+  const {el,X,Y}=p
+  const now=worlds.find(t=>t.seed===star), x=X(now.lost),y=Y(now.d)
+  let draw=p.svg
+  for(const t of seeds){
+    draw+=dot(X(t.lost),Y(t.d),2.8,color(t.d),'opacity=".62"')
+  }
+  const base=worlds[0],bx=X(base.lost),by=Y(base.d)
+  draw+=`<path d="M${bx} ${by-6}l6 6 -6 6 -6 -6Z" stroke="#ffe4c3" fill="${lineB}" stroke-width="1.2"/>`
+  draw+=label(bx-6,by-11,'风铃','end','hot zh')
+  draw+=dot(x,y,9,'none','stroke="#fff" stroke-width="1.35"')
+  if(star!==6312)draw+=dot(x,y,4,color(now.d),'stroke="#08131e"')
+  el.innerHTML=draw
+  el.onclick=e=>{
+    const [x,y]=p.hit(e),dist=t=>(X(t.lost)-x)**2+(Y(t.d)-y)**2
+    star=worlds.reduce((a,b)=>dist(b)<dist(a)?b:a).seed
+    trials()
+  }
+  $('seedChoice').value=star
+  $('seedResult').innerHTML=info(now,`种子 ${star}`)
+}
+$('seedChoice').onchange=e=>{star=+e.target.value;trials()}
+$('csv').onclick=()=>{
+  const rows=[['实验','种子','撞击年','观察年','格点','撞击当年损失','A人口','B人口','当年差','累计人年差','风铃人口差','其他老城人口差','新城人口差','仅风铃','仅尘埃','仅周边','风铃与尘埃','风铃与周边','尘埃与周边','Shapley风铃','Shapley尘埃','Shapley周边']]
+  for(const t of series)rows.push(['主案例',6312,80,t.y,2187,10221,t.a,t.b,t.d,t.c,...t.groups,...[1,2,4,3,5,6].map(i=>t.values[i]),...t.shap])
+  for(const t of dates)rows.push(['撞击年对照',6312,t.y,t.y+60,2187,t.lost,'','',t.d,t.c])
+  for(const t of seeds)rows.push(['跨世界对照',t.seed,80,140,t.cell,t.lost,'','',t.d,t.c])
+  const file=new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'})
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(file);a.download='AION-6312.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+locator()
+function draw(){setYear(year);townPlot();factors();trialDates();trials()}
+draw()
+let resizeFrame
+window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(draw)})
+</script>
+</body>
+</html>

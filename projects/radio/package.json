@@ -1,0 +1,22 @@
+{
+  "name": "aion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "0.28.2",
+    "node-webpmux": "3.2.1",
+    "playwright": "1.66.0"
+  },
+  "scripts": {
+    "build": "cd radio && node build.cjs",
+    "test": "cd radio && node check.cjs full",
+    "extras": "cd radio && node tracks.cjs && node broadcast.mjs && node preview.mjs"
+  },
+  "description": "第七频率 · Radio Seven"
+}

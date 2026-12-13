@@ -1,0 +1,28 @@
+{
+  "name": "aion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "0.28.2",
+    "node-webpmux": "3.2.1",
+    "playwright": "1.66.0"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test/*.test.js",
+    "report": "node analysis/reproduce.mjs",
+    "verify": "node verify.cjs && node quest.cjs",
+    "score": "node score.cjs",
+    "movies": "node film.cjs render && node film.cjs seven render",
+    "teaser": "node teaser.cjs",
+    "album": "node album.mjs",
+    "atlas": "node atlas.cjs"
+  },
+  "description": "星衍 · AION / 离线行星模拟与程序电影"
+}

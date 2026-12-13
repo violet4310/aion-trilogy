@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>洄声岛 · Echo Isle</title><style>/* STYLE */</style></head>
+<body data-view="island">
+<canvas id="world" aria-label="洄声岛。按方向键旋转视角，加减号缩放，数字键一至三寻找回声。"></canvas>
+<div id="curtain"></div>
+<div id="startup"><div class="brand">洄声岛<sup>七度</sup><small>ECHO ISLE</small></div><p>正在等第一班车</p></div>
+<main id="interface">
+  <header>
+   <button class="brand" id="home" aria-label="洄声岛，回到全景" title="回到全景">洄声岛<sup>七度</sup><small>ECHO ISLE</small></button>
+   <nav>
+    <button aria-label="回到全景" title="回到全景 (H)" class="round pale" id="reset" hidden><i data-icon="reset"></i></button>
+    <button class="pale round" id="guide" aria-label="旅行指南" title="旅行指南 (?)"><i data-icon="help"></i></button>
+    <button class="pale round" id="movie" aria-label="放映短片" title="放映 70 秒短片 (V)"><i data-icon="film"></i></button>
+    <button class="pale round" id="camera" aria-label="制作明信片" title="制作明信片 (C)"><i data-icon="camera"></i></button>
+    <button class="dark pill" id="ride"><i data-icon="train"></i><span>登上列车</span></button>
+   </nav>
+  </header>
+  <div id="spots" aria-label="寻找回声"></div>
+  <footer>
+    <button id="audio" aria-label="开启音乐和环境声" aria-pressed="false">
+     <span class="round disk"><span class="meter"><b></b><b></b><b></b><b></b><b></b></span><i data-icon="play"></i></span>
+     <span class="track">听见小岛<small>SOUND OFF</small></span>
+    </button>
+    <div id="seasons" class="pale strip" role="group" aria-label="切换天气">
+      <button data-season="day" title="晴昼" aria-label="晴昼" aria-pressed="true"><i data-icon="sun"></i><span>晴昼</span></button>
+      <button data-season="sunset" title="日落" aria-label="日落"><i data-icon="sunset"></i><span>日落</span></button>
+      <button data-season="night" title="星夜" aria-label="星夜"><i data-icon="moon"></i><span>星夜</span></button>
+      <button data-season="rain" title="听雨" aria-label="听雨"><i data-icon="rain"></i><span>听雨</span></button>
+    </div>
+    <button id="ticket" title="打开回声车票"><i data-icon="ticket"></i><span>回声车票</span><b>0 / 3</b></button>
+    <div id="railbar" class="pale strip">
+     <button id="horn" title="鸣笛"><i data-icon="horn"></i>鸣笛</button>
+     <button id="window"><i data-icon="view"></i>跟拍</button>
+     <button id="leave" class="dark"><i data-icon="exit"></i>下车</button>
+    </div>
+  </footer>
+  <div id="memory" class="paper">
+    <button class="close" aria-label="返回小岛" data-back><i data-icon="close"></i></button>
+    <div class="smalltitle" id="chapter"></div><p id="story"></p>
+    <div class="row"><button id="relisten"><i data-icon="replay"></i>再听一次</button><button class="dark pill" id="collect"></button></div>
+  </div>
+  <section id="tuning" class="paper"><button class="close" aria-label="返回小岛" data-back><i data-icon="close"></i></button>
+    <div class="smalltitle">守塔人的笔迹 &nbsp; / &nbsp; THE KEEPER</div>
+    <p>「想我了，就把灯往上抬七度。」</p>
+    <div id="gauge"><input aria-label="灯束抬升角度" type="range" min="0" max="12" step="1" value="0" id="angle"><output for="angle" id="degrees">0°</output></div>
+    <small>拖动滑块，调整灯束的仰角</small>
+  </section>
+  <div id="endbar" class="strip pale"><button id="again"><i data-icon="replay"></i>重看</button><button class="dark" id="souvenir"><i data-icon="camera"></i>留住这一刻</button><button data-back>回岛</button></div>
+  <button id="skip" data-back aria-label="跳过" class="round pale"><i data-icon="close"></i></button>
+  <div id="cue" role="status"></div>
+</main>
+<div id="theater" hidden>
+ <canvas id="screen" aria-label="正在放映洄声岛"></canvas>
+ <div id="transport" class="strip">
+   <button id="pause" aria-label="暂停或继续"><i data-icon="pause"></i></button>
+   <time id="timecode">0:00 / 1:10</time>
+   <button id="still" aria-label="把这一帧做成明信片" title="把这一帧做成明信片"><i data-icon="camera"></i></button>
+   <button id="stopfilm" aria-label="结束放映" title="返回小岛"><i data-icon="close"></i></button>
+ </div>
+ <div id="progress"></div>
+</div>
+<dialog id="book" class="paper">
+ <button class="close" aria-label="关闭"><i data-icon="close"></i></button>
+ <div class="smalltitle">ECHO ISLE RAILWAY &nbsp; / &nbsp; Nº 0063</div>
+ <h2>回声车票</h2>
+ <p>岛上只有一条环线，为什么还卖单程票？</p>
+ <div id="entries"></div><button class="dark pill" id="proceed"></button>
+</dialog>
+<dialog id="manual" class="paper">
+ <button class="close" aria-label="关闭"><i data-icon="close"></i></button>
+ <div class="smalltitle">ECHO ISLE &nbsp; / &nbsp; FIELD NOTES</div>
+ <h2>第一次来岛上？</h2>
+ <section><i data-icon="note"></i><div><strong>拾取三段回声</strong><p>点岛上的音符，听一段守塔人的往事。车票会记下你的足迹。</p></div></section>
+ <section><i data-icon="view"></i><div><strong>找一个喜欢的角度</strong><p>拖动环游，滚轮或双指缩放。点岛名回到全景，点天气图标改变时光。</p></div></section>
+ <section><i data-icon="camera"></i><div><strong>给一句话谱曲</strong><p>在岛上或短片放映时点相机，写一句话。小岛会把它变成旋律，你可以带走一张有声的明信片。</p></div></section>
+ <div class="keys">空格　音乐　 ·　 T　乘车　 ·　 C　相机　 ·　 F　全屏<br>V　短片　 ·　 1 – 3　回声　 ·　 H　复位　 ·　 Esc　返回</div>
+ <button class="dark pill" id="explore">开始环游 <i data-icon="arrow"></i></button>
+</dialog>
+<dialog id="post" class="paper">
+ <button class="close" aria-label="关闭"><i data-icon="close"></i></button>
+ <div class="smalltitle">洄声岛邮局 &nbsp; / &nbsp; ECHO POST</div>
+ <canvas id="print" role="img" aria-label="明信片预览"></canvas>
+ <label for="line">写一句话，让它变成旋律</label>
+ <div id="compose"><input id="line" value="有些乘客，回去的时候坐风。" maxlength="24" placeholder="写一句话…" autocomplete="off"><button id="listen"><i data-icon="play"></i>试听</button></div>
+ <div class="row"><button class="pill pale" id="saveImage"><i data-icon="download"></i>存为图片</button>
+ <button class="dark pill" id="saveSound"><i data-icon="note"></i>保存有声明信片</button></div>
+ <small id="postmsg">有声版为独立网页，离线也能播放。</small>
+</dialog>
+<script>/* APP */</script></body></html>

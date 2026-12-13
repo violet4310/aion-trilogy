@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#060b18">
+<title>星衍 · AION</title><style>/* STYLE */</style></head>
+<body>
+<script id="archive" type="application/json">{}</script>
+<div id="loading"><div>星 衍<small>A I O N</small></div><span>正在生成行星</span></div>
+<canvas id="space" aria-label="交互行星，拖动旋转，滚轮缩放"></canvas>
+<div id="labels"></div>
+<main>
+<header>
+ <div class="identity flex"><button id="home" aria-label="返回轨道全景" title="返回轨道全景 (H)">
+  <svg viewBox="0 0 60 60" class="emblem" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="30" cy="30" r="20"/><ellipse cx="30" cy="30" rx="31" ry="8.6" transform="rotate(-32 30 30)"/><circle cx="30" cy="30" r="14.7" stroke-dasharray="30 62" stroke-dashoffset="-54"/><path fill="currentColor" d="m35 8 1.6 5.5L42 15l-5.4 1.6L35 22l-1.6-5.4L28 15l5.4-1.5Z" stroke="none"/><circle cx="13" cy="41" r="2.4" fill="currentColor"/></svg>
+  <span>星衍<small>AION</small></span></button>
+  <button id="seed" aria-label="生成与切换行星" title="更换星球"><span id="worldname">风铃星</span><i data-i="dice"></i></button>
+ </div>
+ <button id="backWorld" hidden class="outline">返回原星球</button>
+ <div id="layers" class="flex tabs" aria-label="星球图层">
+  <button data-layer="0" class="chosen">自然</button><button data-layer="1">森林</button><button data-layer="2">水分</button>
+ </div>
+ <nav class="flex">
+  <button id="signal" class="outline" title="寻找第三结局" aria-label="寻找第三结局"><i data-i="signal"></i><span>第三结局</span></button>
+  <button id="premiere" class="outline" title="观看 90 秒短片 (V)"><i data-i="play"></i><span>序章</span></button>
+  <button id="sound" title="开启音乐 (M)" aria-label="开启音乐" aria-pressed="false"><i data-i="mute"></i></button>
+  <button id="save" title="保存星球" aria-label="保存星球"><i data-i="save"></i></button>
+  <button id="guide" title="操作指南" aria-label="操作指南"><i data-i="guide"></i></button>
+ </nav>
+</header>
+<section id="single">
+ <div class="headline"><button id="people"><span class="label">常住人口 <i data-i="arrow"></i></span><b id="pop"></b></button>
+ <div id="growth"></div><svg id="spark" viewBox="0 0 180 42" width="180" height="42"></svg></div>
+ <div id="metrics"></div>
+</section>
+<div id="legend" hidden><span></span><b></b><span></span></div>
+<section id="twin">
+ <div class="seam"></div>
+ <div id="pairStats"></div>
+ <button id="diff" title="查看两边的差异"><small>人口差 B − A</small><b>0</b></button>
+</section>
+<aside id="toolbox">
+ <div id="toolrows"></div>
+ <button id="undo" title="撤销最近一次干预 (Z)" aria-label="撤销干预"><i data-i="undo"></i><span>撤销</span></button>
+</aside>
+<div id="toolhint" hidden></div>
+<div id="eventbar"><button id="events"><span class="indicator"></span><span id="news"></span><i data-i="arrow"></i></button></div>
+<button id="reset" hidden class="outline"><i data-i="back"></i>回到轨道</button>
+<section id="place" class="glass" hidden>
+ <button class="close" id="unfocus" aria-label="返回全景"><i data-i="close"></i></button>
+ <div id="placeDetail"></div><div class="flex justify"><button id="previous" aria-label="上一座城"><i data-i="back"></i></button><button id="tour"><i data-i="play"></i>巡游城市</button><button id="next" aria-label="下一座城"><i data-i="next"></i></button></div>
+</section>
+<div id="toast" role="status"></div>
+<footer>
+ <div id="date" class="flex"><div><span class="label">纪元</span><b id="year">051</b></div>
+  <button id="play" title="播放或暂停 (空格)" aria-label="播放时间"><i data-i="play"></i></button>
+  <button id="speed" title="每秒推进的年数">1×</button>
+ </div>
+ <div id="scale"><canvas id="marks"></canvas><input id="cursor" type="range" min="0" max="360" value="51" aria-label="时间轴，拖动改变年份"><span id="startYear">0</span><span id="endYear">360</span></div>
+ <div class="buttons flex"><button class="outline" id="split"><i data-i="split"></i><span>分岔时间</span></button>
+ <button class="primary" id="predict"><i data-i="prism"></i><span>千次推演</span></button></div>
+</footer>
+</main>
+<dialog id="info">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">AION &nbsp; / &nbsp; FIELD GUIDE</div><h2>星球操作指南</h2>
+ <div class="explain">
+ <h3>观察文明</h3><p>拖动旋转，滚轮或双指缩放。点城市名称近距离巡游。点金色电台图标挑战第三结局。左侧显示当前人口和生态，点人口查看城镇，点底部新闻查看编年史。</p>
+ <h3>改写一处，分岔两条时间线</h3><p>点工具，再点星球。再次点选工具可取消。拖动时间轴可回到过去，在过去干预会替换此后的记录。分岔后，A 保留原状，只能在 B 上干预。两边经历相同的外部天气。</p>
+ <h3>寻找另一种可能</h3><p>「千次推演」从同一年出发，分别尝试 1,000 种单次干预。你可以按人口、森林或两者兼顾挑选结果，放进双星对照里复现。</p>
+ <p class="faint">这是虚构生态模型。人口、森林与温度刻画模拟中的变化，不用于预测现实。当前进度保存在内存中，离开前可点击保存图标下载独立副本。</p></div>
+ <button id="case" class="primary wide"><i data-i="split"></i>重演「消失的风铃城」</button>
+ <button id="research" class="outline wide"><i data-i="chart"></i>阅读实验报告《消失的风铃城》</button>
+ <button id="south" class="outline wide"><i data-i="play"></i>片尾彩蛋《南纬七度》　42 秒</button>
+ <div class="shortcut">空格　播放 / 暂停　 ·　 H　全景　 ·　 F　全屏　 ·　 M　音乐</div>
+</dialog>
+<dialog id="drawer">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">PLANETARY ARCHIVE</div><h2>行星档案</h2>
+ <div class="flex tabs"><button data-book="towns">城市名册</button><button data-book="news">编年史</button></div>
+ <div id="bookList"></div>
+</dialog>
+<dialog id="new">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">NEW WORLD</div><h2>另一颗行星</h2>
+ <p>种子决定海陆、气候和最早的定居点。输入相同的编号，可以回到同一个开端。</p>
+ <div class="seedinput flex"><input id="number" required aria-label="星球编号" inputmode="numeric" type="number" min="1" max="999999" step="1"><button id="random" aria-label="随机星球"><i data-i="dice"></i></button></div>
+ <div class="flex options"><button data-seed="6312">风铃星</button><button data-seed="6315">千屿星</button><button data-seed="6313">岭海星</button></div>
+ <p class="faint">切换星球会开启新进程。可先保存正在探索的星球。</p>
+ <button id="create" class="primary wide">前往第 0 年 <i data-i="next"></i></button>
+</dialog>
+<dialog id="vault">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">PERSONAL UNIVERSE</div><h2>带走这颗星球</h2>
+ <p>保存种子、干预记录、当前年份和两条时间线。任何人都可以用浏览器打开副本，继续演化这颗星球。</p>
+ <button id="copy" class="primary wide"><i data-i="save"></i>保存可继续的网页</button>
+ <button id="print" class="outline wide"><i data-i="globe"></i><span>生成星球图志　2400 × 3200</span></button>
+ <button id="photo" class="outline wide"><i data-i="camera"></i>导出无界面照片</button>
+ <button id="csv" class="outline wide"><i data-i="chart"></i>导出逐年数据 CSV</button>
+</dialog>
+<dialog id="merge">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">TWO HISTORIES</div><h2>选择一条时间线</h2>
+ <div id="comparison"></div>
+ <p class="faint">保留一边，另一边将关闭。也可以先把两条时间线一起保存。</p>
+ <div class="flex half"><button id="chooseA" class="outline">保留 A</button><button id="chooseB" class="primary">保留 B</button></div>
+ <button id="keepBoth" class="wide subtle">保存双星副本</button>
+</dialog>
+<dialog id="planner">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">AION &nbsp; / &nbsp; COUNTERFACTUALS</div>
+ <div class="flex justify"><h2>一千种未来</h2><div id="count">0 / 1,000</div></div>
+ <p id="planlead"></p>
+ <div id="running"><b></b></div>
+ <div id="result" hidden>
+  <div class="flex tabs" id="goals"><button data-goal="pop" class="chosen">人口最多</button><button data-goal="forest">森林最密</button><button data-goal="balanced">兼顾两者</button></div>
+  <canvas id="scatter" aria-label="每个点代表一个方案在五十年后的人口和森林覆盖率"></canvas>
+  <div id="outcome"></div>
+  <div class="flex justify"><button class="outline" id="swapPlan">下一方案 <i data-i="next"></i></button><button class="primary" id="applyPlan"><i data-i="split"></i>对照复现</button></div>
+ </div>
+ <p id="planfoot" class="faint"></p>
+</dialog>
+<dialog id="letter">
+ <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+ <div class="kicker">CW　 /　 FL　　·　　140</div>
+ <h2>消失的风铃城</h2>
+ <p class="salute">「澄湾呼叫风铃，听得见吗？」</p>
+ <p>第 80 年，彗星落在风铃。六十年后，这个世界多了 5,110 人。可电台那头，再也没人答话。</p>
+ <p>回到彗星掠过的那条时间线。给你一次改变地表的机会，能让第 140 年的人口超过撞击后的世界，也让那个熟悉的声音回来吗？</p>
+ <button id="join" class="primary wide"><i data-i="signal"></i>寻找第三个结局</button>
+ <button id="green" class="outline wide"><i data-i="rain"></i>进阶挑战　·　只用两场雨</button>
+ <button id="seeFilm" class="wide subtle"><i data-i="play"></i>从头观看序章　90 秒</button>
+</dialog>
+<section id="mission" hidden>
+ <div class="missionHead flex justify">
+   <button id="quit" class="outline"><i data-i="back"></i>返回星球</button>
+   <button id="tips" class="outline"><i data-i="guide"></i>接收线索</button>
+ </div>
+ <div id="targets">
+   <div class="kicker">AION　 /　 080 — 140</div>
+   <h2 id="taskTitle"></h2>
+   <p id="taskIntro"></p>
+   <div id="targetList"></div>
+ </div>
+ <div id="aimPin" hidden></div>
+ <div id="controlsQ">
+   <div class="flex tabs" id="actionsQ">
+     <button data-q="raise"><i data-i="raise"></i>隆起</button>
+     <button data-q="forest"><i data-i="forest"></i>植林</button>
+     <button data-q="rain"><i data-i="rain"></i>降雨</button>
+   </div>
+   <div id="targetRead" role="status"></div>
+   <div class="flex" id="runRow">
+     <button id="clearQ" title="重选区域" class="outline" aria-label="重选区域"><i data-i="undo"></i></button>
+     <button id="runQ" class="primary"></button>
+   </div>
+ </div>
+ <div id="tipQ" hidden class="glass">
+   <button id="closeTip" class="close" aria-label="收起线索"><i data-i="close"></i></button>
+   <div class="kicker" id="tipIndex"></div>
+   <p id="tipText"></p>
+   <button class="outline" id="moreTip"></button>
+ </div>
+</section>
+<dialog id="reviewQ">
+ <button class="close" aria-label="重试"><i data-i="close"></i></button>
+ <div id="tryNum" class="kicker"></div>
+ <h2 id="verdict"></h2>
+ <div id="quality"></div>
+ <p id="whyQ"></p>
+ <button class="wide primary" id="retry"></button>
+ <button class="wide outline" id="bonus" hidden><i data-i="play"></i>片尾彩蛋《南纬七度》　42 秒</button>
+ <button class="wide outline" id="keepQ">在双星视图中检查这次实验</button>
+ <button class="wide subtle" id="anotherTry">试试另一种选择</button>
+</dialog>
+<dialog id="paper">
+ <div class="flex justify"><button class="close" aria-label="返回星球"><i data-i="back"></i>返回星球</button><span class="kicker">AION　 /　 RESEARCH</span></div>
+ <iframe title="消失的风铃城实验报告"></iframe>
+</dialog>
+<section id="cinema"  hidden>
+ <canvas id="screen" width="1920" height="1080"></canvas>
+ <div id="transport" class="flex glass"><button id="hold" aria-label="暂停或继续"><i data-i="pause"></i></button><span id="timecode">00 / 90</span><button id="return" aria-label="结束放映"><i data-i="close"></i></button></div>
+ <div id="runningtime"></div>
+</section>
+<script>/* BUNDLE */</script>
+</body></html>

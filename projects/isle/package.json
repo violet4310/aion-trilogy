@@ -1,0 +1,33 @@
+{
+  "name": "echo-isle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "description": "洄声岛 · a miniature, a film and a music box",
+  "scripts": {
+    "build": "node build.cjs",
+    "score": "node song.cjs",
+    "storyboard": "node film.cjs",
+    "film": "npm run score && node film.cjs render",
+    "loop": "node preview/build.cjs",
+    "test": "node --test tests/*.mjs",
+    "check": "eslint src tests *.cjs preview",
+    "verify": "npm run build && node verify.cjs && node cinema.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "node-webpmux": "3.2.1"
+  }
+}

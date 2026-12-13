@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第七频率 · Radio Seven</title>
+<style>/* STYLE */</style></head>
+<body><script id="payload" type="application/json">null</script>
+<canvas id="sky" width="640" height="360"></canvas>
+<div id="shade"></div>
+<canvas id="noise" width="480" height="270"></canvas>
+<header>
+ <button id="logo" title="收听说明"><svg viewBox="0 0 56 48" width="52" height="46" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="2.2" d="M5 23v3m7-10v16m8-23v30m8-37v44m8-35v26m8-20v14m7-9v4"/><path stroke-width="1.3" d="M49 9h5M51.5 6.5v5"/></svg><div>第七频率<small>RADIO SEVEN</small></div></button>
+ <nav>
+  <button id="load" title="读取《星衍》网页存档，生成一封新信"><i data-i="in"></i><span>第八封信</span></button>
+  <button id="list"><i data-i="menu"></i><span>频道簿</span><small id="total">1 / 7</small></button>
+  <button id="save" aria-label="收藏与回信" title="收藏与回信"><i data-i="down"></i></button>
+ </nav>
+</header>
+<main id="letter">
+ <div class="kicker"><span class="glow"></span><b id="no"></b><span class="dash"></span><span id="from"></span></div>
+ <h1 id="title"></h1>
+ <section id="body"></section>
+ <div id="stamp"></div>
+ <div class="actions">
+  <button id="music"><i data-i="play"></i>播放电台</button><button id="write"><i data-i="pen"></i>写回信</button>
+ </div>
+</main>
+
+<div id="search" hidden>正在寻找信号</div>
+<footer>
+ <div class="deck">
+  <div id="meter"><div class="indicator"><span id="status">FM　STEREO</span><canvas width="100" height="20" id="bars"></canvas></div><div><b id="freq">88.7</b><small>MHz</small></div></div>
+  <div id="tuner">
+   <canvas id="scale"></canvas><div id="pins"></div>
+   <input id="dial" aria-label="调频" type="range" min="880" max="1080" step="1" value="887">
+   <div id="needle"></div>
+  </div>
+  <div class="playback"><button id="prev" aria-label="上一台" title="上一台"><i data-i="prev"></i></button>
+   <div id="knob" role="slider" aria-valuemin="88" aria-valuemax="108" aria-label="拖动调频旋钮" tabindex="0"><div><span></span></div></div>
+   <button id="next" aria-label="下一台" title="下一台"><i data-i="next"></i></button>
+  </div>
+ </div>
+ <div class="caption"><span>F M　 /　 0 7</span><span id="prompt">拖动调频刻度　·　← → 切换频道</span><span>88 — 108 MHz</span></div>
+</footer>
+<dialog id="library"><button class="close" aria-label="关闭">×</button><div class="over">FREQUENCY INDEX</div><h2>频道簿</h2><div id="stations"></div><p id="clue"></p></dialog>
+<dialog id="about"><button class="close" aria-label="关闭">×</button><div class="over">RADIO SEVEN　 /　 AION</div><h2>第七频率</h2>
+<p>《洄声岛》和《星衍》里，有些人没来得及说完他们的故事。现在他们借来一台收音机，请你听一听。</p>
+<p>点「播放电台」开启合成音乐。拖动刻度或旋钮寻找发光的频率，左右方向键换台，空格开关声音。七封信里还有一句藏起来的话。</p>
+<p>来信是文学创作。你还可以导入自己在《星衍》保存的网页，让模拟数据参与写第八封信。所有内容仅在本机处理。</p>
+<button class="main" id="begin">开始收听</button></dialog>
+<dialog id="import"><button class="close" aria-label="关闭">×</button><div class="over">LOST　/　FOUND</div><h2>你的星球来信了</h2><p>在《星衍》里点击右上角保存图标，选择「保存可继续的网页」。选取那个 HTML 文件，你的城市将寄来一封信。</p><p>也可以直接试读「南纬七度」的第 140 年。再次选择会替换第八封信，原文件始终保留。</p>
+<input hidden type="file" id="source" accept=".html,.htm">
+<button class="main" id="browse">选择本地星球网页</button><button class="plain" id="demo">试读「南纬七度」</button><p id="error"></p></dialog>
+<dialog id="compose"><button class="close" aria-label="关闭">×</button><div class="over">THE LETTERPRESS</div><h2>把这一刻寄出去</h2><p id="recipient"></p>
+<textarea id="reply" rows="4" placeholder="写一句想说的话，或留空只收藏原信。" maxlength="108"></textarea>
+<div class="count" id="words">0 / 108</div>
+<button class="main" id="gift"><i data-i="download"></i>生成有声信笺</button>
+<button class="plain" id="print"><i data-i="down"></i>保存插画明信片 PNG</button>
+<p id="progress">有声信笺包含动画、原信、你的回信和一段 15 秒音乐。文件会下载到本机，由你决定是否分享。</p></dialog>
+<div id="toast" role="status"></div>
+<script>/* APP */</script></body></html>
