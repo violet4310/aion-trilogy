@@ -7,6 +7,8 @@
 | ![风铃星](docs/aion.jpg) | ![环岛铁路](docs/isle.jpg) | ![像素灯塔](docs/radio.jpg) |
 | 在第 80 年改变地貌，推演 1,000 种未来。 | 跟随列车找回三段回声，给一句话谱曲。 | 收齐七封信，导入《星衍》存档，接收第八封。 |
 
+**[在线试玩三部曲](https://violet4310.github.io/aion-trilogy/)**　·　[观看 24 秒预告片（中英字幕）](https://youtube.com/shorts/9QwhVinYQyU)　·　[阅读《消失的风铃城》](https://violet4310.github.io/aion-trilogy/research.html)
+
 ## 开始体验
 
 下载仓库后直接打开 `docs/index.html`，或访问仓库的 GitHub Pages 站点。各部作品可单独下载为 HTML。建议使用桌面浏览器和耳机，前两部需要 WebGL 2。存档、来信与音频的生成都在浏览器本地完成。
